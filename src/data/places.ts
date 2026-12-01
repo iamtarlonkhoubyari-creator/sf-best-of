@@ -6,7 +6,8 @@ export type CategoryId =
   | "dinner"
   | "breakup"
   | "sun"
-  | "solo";
+  | "solo"
+  | "cozy";
 
 export type Category = {
   id: CategoryId;
@@ -72,6 +73,13 @@ export const CATEGORIES: Category[] = [
     longLabel: "Solo date spots",
     emoji: "🍜",
     color: "#2FA8A0",
+  },
+  {
+    id: "cozy",
+    label: "Cozy spots",
+    longLabel: "Cozy spots to stay dry",
+    emoji: "🕯️",
+    color: "#C2553A",
   },
 ];
 
@@ -276,6 +284,31 @@ export const PLACES: Place[] = [
   { id: "side-a-solo",    name: "Side A",              category: "solo", lat: 37.7607, lng: -122.4117, address: "2814 19th St", note: "Mission — also a date spot", addedAt: "2026-11-17" },
   { id: "joujou",         name: "JouJou",              category: "solo", lat: 37.7697, lng: -122.4038, address: "65 Division St", note: "glamorous French — solo bar seat or date night", addedAt: "2026-11-17" },
   { id: "verve-wine-fillmore", name: "Verve Wine",         category: "bars", lat: 37.7913, lng: -122.4342, address: "2358 Fillmore St", note: "wine shop + bar on Fillmore", addedAt: "2026-11-17" },
+  // ───────── COZY SPOTS (dec 2026) ─────────
+  { id: "starlite-cozy",      name: "Starlite",                 category: "cozy", lat: 37.7890, lng: -122.4083, address: "450 Powell St", note: "21 floors up at the Beacon Grand — city lights, vinyl, rain on the glass", addedAt: "2026-12-01" },
+  { id: "bar-crenn-cozy",     name: "Bar Crenn",                category: "cozy", lat: 37.7984, lng: -122.4359, address: "3131 Fillmore St", note: "candlelit Parisian salon", addedAt: "2026-12-01" },
+  { id: "bar-sprez-cozy",     name: "Bar Sprezzatura",          category: "cozy", lat: 37.7957, lng: -122.3993, address: "300 Clay St", note: "blue velvet + gold ceiling, feels like Venice", addedAt: "2026-12-01" },
+  { id: "social-study-cozy",  name: "The Social Study",         category: "cozy", lat: 37.7842, lng: -122.4325, address: "1795 Geary Blvd", note: "brick walls, silent films on the wall, wine cocktails", addedAt: "2026-12-01" },
+  { id: "fairmont-cozy",      name: "The Fairmont",             category: "cozy", lat: 37.7924, lng: -122.4098, address: "950 Mason St", note: "Nob Hill lobby — marble, gilt columns, sit anywhere", addedAt: "2026-12-01" },
+  { id: "proper-cozy",        name: "The Proper Hotel",         category: "cozy", lat: 37.7808, lng: -122.4125, address: "1100 Market St", note: "maximalist lobby, grab a corner + a drink", addedAt: "2026-12-01" },
+  { id: "the-commons-cozy",   name: "The Commons",              category: "cozy", lat: 37.7762, lng: -122.4261, address: "550 Laguna St", note: "Hayes Valley community living room — check public hours", addedAt: "2026-12-01" },
+  { id: "dandelion-valencia", name: "Dandelion Chocolate",      category: "cozy", lat: 37.7610, lng: -122.4218, address: "740 Valencia St", note: "drinking chocolate at the OG Mission shop", addedAt: "2026-12-01" },
+  { id: "dandelion-chestnut", name: "Dandelion Chocolate",      category: "cozy", lat: 37.8008, lng: -122.4378, address: "2072 Chestnut St", note: "Marina café, same drinking chocolate", addedAt: "2026-12-01" },
+  { id: "zuni-cozy",          name: "Zuni Café",                category: "cozy", lat: 37.7736, lng: -122.4216, address: "1658 Market St", note: "copper bar, roast chicken, lunch that turns into dinner", addedAt: "2026-12-01" },
+  { id: "delah-cozy",         name: "Delah Coffee",             category: "cozy", lat: 37.7810, lng: -122.4003, address: "370 4th St", note: "Yemeni coffee + pistachio milk cake", addedAt: "2026-12-01" },
+  { id: "caffe-trieste",      name: "Caffe Trieste",            category: "cozy", lat: 37.7987, lng: -122.4073, address: "601 Vallejo St", note: "North Beach since 1956", addedAt: "2026-12-01" },
+  { id: "hotel-kabuki",       name: "Hotel Kabuki",             category: "cozy", lat: 37.7854, lng: -122.4286, address: "1625 Post St", note: "calm Japantown lobby", addedAt: "2026-12-01" },
+  { id: "garden-court",       name: "The Garden Court",         category: "cozy", lat: 37.7879, lng: -122.4019, address: "2 New Montgomery St", note: "Palace Hotel — afternoon tea under the stained-glass dome", addedAt: "2026-12-01" },
+  { id: "the-page",           name: "The Page",                 category: "cozy", lat: 37.7721, lng: -122.4371, address: "298 Divisadero St", note: "red booths + book-lined back room, opens 4pm", addedAt: "2026-12-01" },
+  { id: "the-battery",        name: "The Battery",              category: "cozy", lat: 37.7979, lng: -122.4011, address: "717 Battery St", note: "members' club — bring a member", addedAt: "2026-12-01" },
+  { id: "left-door",          name: "Left Door",                category: "cozy", lat: 37.7976, lng: -122.4307, address: "1905 Union St", note: "upstairs from the Bus Stop — fireplace, velvet couches, martinis", addedAt: "2026-12-01" },
+  { id: "hotel-biron",        name: "Hôtel Biron",              category: "cozy", lat: 37.7736, lng: -122.4219, address: "45 Rose St", note: "candlelit wine bar down the alley behind Zuni", addedAt: "2026-12-01" },
+  { id: "holy-water",         name: "Holy Water",               category: "cozy", lat: 37.7394, lng: -122.4183, address: "309 Cortland Ave", note: "Bernal — religious kitsch, rare beers, dogs welcome", addedAt: "2026-12-01" },
+  { id: "the-interval",       name: "The Interval",             category: "cozy", lat: 37.8069, lng: -122.4322, address: "2 Marina Blvd", note: "Long Now's bar-museum at Fort Mason", addedAt: "2026-12-01" },
+  { id: "kissakeko",          name: "Kissakeko",                category: "cozy", lat: 37.7958, lng: -122.4119, address: "1327 Mason St", note: "hushed listening bar, sake, no phones", addedAt: "2026-12-01" },
+  { id: "harlan-records",     name: "Harlan Records",           category: "cozy", lat: 37.7903, lng: -122.4049, address: "18 Harlan Pl", note: "vinyl-only listening bar down an alley", addedAt: "2026-12-01" },
+  { id: "obscenity",          name: "Obscenity + the Bohemian Lounge", category: "cozy", lat: 37.7893, lng: -122.4098, address: "562 Sutter St", note: "Hotel Emblem's Beat-era lobby bar — whiskey + jazz", addedAt: "2026-12-01" },
+  { id: "cold-drinks",        name: "Cold Drinks",              category: "cozy", lat: 37.7980, lng: -122.4079, address: "644 Broadway", note: "hidden upstairs at China Live — tuxedoed bartenders, scotch", addedAt: "2026-12-01" },
 // <ADD_PLACES_HERE>  ← do not remove. `npm run add` inserts new entries above this line.
 ];
 
