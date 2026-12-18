@@ -187,6 +187,22 @@ export const FAVORITES: FavoriteCategory[] = [
         staple: true,
       },
       {
+        name: "Salted Sea incense holder and sticks",
+        brand: "H&M Home",
+        href: "https://www2.hm.com/en_us/productpage.1345299001.html",
+      },
+      {
+        name: "Tiered stainless steel serving stand",
+        brand: "H&M Home",
+        detail: "silver",
+        href: "https://www2.hm.com/en_us/productpage.1349045001.html",
+      },
+      {
+        name: "Oversized Scroll of Blooms tapestry",
+        brand: "Magnolia",
+        href: "https://magnolia.com/products/oversized-scroll-of-blooms-tapestry",
+      },
+      {
         name: "Main plates",
         brand: "Our Place",
         detail: "set of 4 in char",
