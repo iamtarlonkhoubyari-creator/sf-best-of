@@ -4,7 +4,6 @@ import BridgeIcon from "@/components/BridgeIcon";
 import {
   AMAZON_STATEMENT,
   FAVORITES,
-  FAVORITES_TOTAL,
   type Favorite,
   type FavoriteCategory,
   type LinkKind,
@@ -173,10 +172,10 @@ export default function FavoriteThings() {
           </span>
         </h1>
         <p className="text-sm opacity-70 leading-relaxed mt-3 max-w-2xl">
-          {FAVORITES_TOTAL}{" "}things i&rsquo;d tell you about if you asked what to get
-          someone (or yourself). <span className="text-[var(--rose)]">♥</span> means i
-          own it or use it all the time; the rest are things i love, have gifted, or
-          have on my wishlist.
+          a running list of things i love.{" "}
+          <span className="text-[var(--rose)]">♥</span> marks the ones i own and use all
+          the time. the rest are gifts i&rsquo;ve given, things i&rsquo;ve loved, or things
+          i&rsquo;m still eyeing.
         </p>
         <p className="text-xs opacity-60 leading-relaxed mt-2 max-w-2xl">
           Some links are affiliate or referral links, marked next to each one. If you
