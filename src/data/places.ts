@@ -7,7 +7,8 @@ export type CategoryId =
   | "breakup"
   | "sun"
   | "solo"
-  | "cozy";
+  | "cozy"
+  | "shops";
 
 export type Category = {
   id: CategoryId;
@@ -80,6 +81,13 @@ export const CATEGORIES: Category[] = [
     longLabel: "Cozy spots to stay dry",
     emoji: "🕯️",
     color: "#C2553A",
+  },
+  {
+    id: "shops",
+    label: "Local shops",
+    longLabel: "Favorite local shops",
+    emoji: "🛍️",
+    color: "#7B3F8C",
   },
 ];
 
@@ -309,6 +317,17 @@ export const PLACES: Place[] = [
   { id: "harlan-records",     name: "Harlan Records",           category: "cozy", lat: 37.7903, lng: -122.4049, address: "18 Harlan Pl", note: "vinyl-only listening bar down an alley", addedAt: "2026-12-01" },
   { id: "obscenity",          name: "Obscenity + the Bohemian Lounge", category: "cozy", lat: 37.7893, lng: -122.4098, address: "562 Sutter St", note: "Hotel Emblem's Beat-era lobby bar — whiskey + jazz", addedAt: "2026-12-01" },
   { id: "cold-drinks",        name: "Cold Drinks",              category: "cozy", lat: 37.7980, lng: -122.4079, address: "644 Broadway", note: "hidden upstairs at China Live — tuxedoed bartenders, scotch", addedAt: "2026-12-01" },
+  { id: "relove", name: "ReLove", category: "shops", lat: 37.7936, lng: -122.4217, address: "1815 Polk St", note: "designer + vintage resale, check the back rack", addedAt: "2026-12-18" },
+  { id: "vacation-vintage", name: "Vacation", category: "shops", lat: 37.8008, lng: -122.4077, address: "1499 Grant Ave", note: "colorful vintage, mostly womenswear", addedAt: "2026-12-18" },
+  { id: "ab-fits", name: "AB Fits", category: "shops", lat: 37.8011, lng: -122.4078, address: "1519 Grant Ave", note: "denim fitting + chain-stitch hemming since 1990", addedAt: "2026-12-18" },
+  { id: "little-vine", name: "Little Vine", category: "shops", lat: 37.8012, lng: -122.4079, address: "1541 Grant Ave", note: "natural wine, cheese, sandwiches for Washington Square", addedAt: "2026-12-18" },
+  { id: "empress-vintage", name: "Empress Vintage", category: "shops", lat: 37.7659, lng: -122.4133, address: "1962 Harrison St", note: "speakeasy-feel vintage on the edge of the Mission", addedAt: "2026-12-18" },
+  { id: "stuff-by-luxe-mission", name: "Stuff by Luxe (Mission)", category: "shops", lat: 37.7681, lng: -122.4136, address: "1830 Harrison St", note: "the old Valencia Stuff, reborn in a giant warehouse", addedAt: "2026-12-18" },
+  { id: "stuff-by-luxe-polk", name: "Stuff by Luxe (Polk)", category: "shops", lat: 37.7949, lng: -122.4207, address: "1545 Pacific Ave", note: "smaller Stuff off Polk — mid-century + oddities", addedAt: "2026-12-18" },
+  { id: "via-margutta", name: "Via Margutta Vintage", category: "shops", lat: 37.8002, lng: -122.4076, address: "1455 Grant Ave", note: "old-Hollywood vintage, lots of menswear", addedAt: "2026-12-18" },
+  { id: "frenzy-faire", name: "Frenzy Faire", category: "shops", lat: 37.8008, lng: -122.4074, address: "484 Union St", note: "handmade ceramics + vintage, Thu–Sun", addedAt: "2026-12-18" },
+  { id: "nest", name: "Nest", category: "shops", lat: 37.7908, lng: -122.4341, address: "2300 Fillmore St", note: "bohemian home goods + gifts", addedAt: "2026-12-18" },
+  { id: "cheese-plus-shop", name: "Cheese Plus", category: "shops", lat: 37.7951, lng: -122.4218, address: "2001 Polk St", note: "cheese, wine, and the Funky Chicken sandwich", addedAt: "2026-12-18" },
 // <ADD_PLACES_HERE>  ← do not remove. `npm run add` inserts new entries above this line.
 ];
 
