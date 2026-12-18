@@ -173,7 +173,7 @@ export default function FavoriteThings() {
         </h1>
         <p className="text-sm opacity-70 leading-relaxed mt-3 max-w-2xl">
           a running list of things i love.{" "}
-          <span className="text-[var(--rose)]">♥</span> marks the ones i own and use all
+          <span className="text-[var(--rose)]">♥</span>{" "}marks the ones i own and use all
           the time. the rest are gifts i&rsquo;ve given, things i&rsquo;ve loved, or things
           i&rsquo;m still eyeing.
         </p>
