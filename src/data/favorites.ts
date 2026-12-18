@@ -125,7 +125,6 @@ export const FAVORITES: FavoriteCategory[] = [
   {
     id: "wellness",
     title: "wellness",
-    quote: "function health + Oura are both things I have and swear by",
     disclosure:
       "I may receive a referral credit if you sign up through my Function Health or Oura link.",
     tint: "#DDF3E8",
@@ -163,8 +162,6 @@ export const FAVORITES: FavoriteCategory[] = [
   {
     id: "home",
     title: "home, hosting & tech",
-    quote:
-      "i live and die by the Our Place tableware and H+M Home has such affordable home + hosting things",
     disclosure:
       "I may receive a referral credit through the Our Place referral link and may earn a commission through the Amazon TV link.",
     tint: "#EEE2F6",
@@ -194,24 +191,28 @@ export const FAVORITES: FavoriteCategory[] = [
         brand: "Our Place",
         detail: "set of 4 in char",
         href: "https://fromourplace.com/products/the-main-plate?variant=29224156004427",
+        staple: true,
       },
       {
         name: "Salad plates",
         brand: "Our Place",
         detail: "set of 4 in char",
         href: "https://fromourplace.com/products/salad-plates?variant=42452985938114",
+        staple: true,
       },
       {
         name: "Serving platters",
         brand: "Our Place",
         detail: "set of 2 in spice",
         href: "https://fromourplace.com/products/serving-platters?variant=42412629721282",
+        staple: true,
       },
       {
         name: "Serving bowls",
         brand: "Our Place",
         detail: "set of 2 in spice",
         href: "https://fromourplace.com/products/serving-bowls?variant=42412639879362",
+        staple: true,
       },
       {
         name: "Our Place referral",
@@ -226,27 +227,6 @@ export const FAVORITES: FavoriteCategory[] = [
         href: "https://cosaceramica.com/shop/p/custom-heirloom-plate",
         note: "on my wish list - a great gift for someone who loves to host",
         wishlist: true,
-      },
-      {
-        name: "Vintage Rakel Wayersvang teak-and-brass candleholder",
-        brand: "Etsy",
-        href: "https://www.etsy.com/listing/4581399132/vintage-rakel-wayersvang-rw-norway-teak?ref=share_ios_native_control",
-      },
-      {
-        name: "Vintage swan place card holders",
-        brand: "Etsy",
-        href: "https://www.etsy.com/listing/4442675680/vintage-swan-shaped-place-card-holders?ref=share_ios_native_control",
-      },
-      {
-        name: "Abstract orchid woven blanket",
-        brand: "Etsy",
-        href: "https://www.etsy.com/listing/4600990303/abstract-orchid-print-textured-woven?ref=share_ios_native_control",
-      },
-      {
-        name: "Handmade gemstone spoon set",
-        brand: "Etsy",
-        href: "https://www.etsy.com/listing/4521996992/set-of-handmade-gemstone-spoon-custom?ref=share_ios_native_control",
-        status: "sold out when checked",
       },
       {
         name: "75-inch M70H 4K mini LED smart TV",
@@ -271,11 +251,46 @@ export const FAVORITES: FavoriteCategory[] = [
     ],
   },
   {
-    id: "game-night",
-    title: "game night",
-    tint: "#DCEAFA",
-    accent: "#2B64A8",
+    id: "quirky-home",
+    title: "quirky home things",
+    tint: "#FFF0C7",
+    accent: "#8A6100",
     items: [
+      {
+        name: "Vintage Rakel Wayersvang teak-and-brass candleholder",
+        brand: "Etsy",
+        href: "https://www.etsy.com/listing/4581399132/vintage-rakel-wayersvang-rw-norway-teak?ref=share_ios_native_control",
+      },
+      {
+        name: "Vintage swan place card holders",
+        brand: "Etsy",
+        href: "https://www.etsy.com/listing/4442675680/vintage-swan-shaped-place-card-holders?ref=share_ios_native_control",
+      },
+      {
+        name: "Abstract orchid woven blanket",
+        brand: "Etsy",
+        href: "https://www.etsy.com/listing/4600990303/abstract-orchid-print-textured-woven?ref=share_ios_native_control",
+      },
+      {
+        name: "Handmade gemstone spoon set",
+        brand: "Etsy",
+        href: "https://www.etsy.com/listing/4521996992/set-of-handmade-gemstone-spoon-custom?ref=share_ios_native_control",
+        status: "sold out when checked",
+      },
+      {
+        name: "Variety Show (1908)",
+        brand: "Ernst Ludwig Kirchner",
+        detail: "print, Abigail Bell",
+        href: "https://abigailbell.com/collections/portraits/products/kirchner-variety-show-print-1908",
+        note: "brings me so much joy",
+        staple: true,
+      },
+      {
+        name: "Red Sky at Night",
+        brand: "Maria Murphy",
+        detail: "print, PSTR Studio",
+        href: "https://www.pstrstudio.com/products/maria-murphy-red-sky-at-night",
+      },
       {
         name: "Backgammon sets",
         brand: "Jonathan Adler",
@@ -294,6 +309,14 @@ export const FAVORITES: FavoriteCategory[] = [
         href: "https://etsy.com/listing/1810541011",
         note: "on my favorites list",
       },
+    ],
+  },
+  {
+    id: "game-night",
+    title: "game night",
+    tint: "#DCEAFA",
+    accent: "#2B64A8",
+    items: [
       {
         name: "Vintage 1983 KEM mallard duck playing cards",
         brand: "eBay",
@@ -304,27 +327,13 @@ export const FAVORITES: FavoriteCategory[] = [
     ],
   },
   {
-    id: "art-books",
-    title: "art & books",
+    id: "books",
+    title: "books",
     disclosure:
       "The Amazon book links are affiliate links. I may earn a commission if you buy through them.",
     tint: "#FADCD6",
     accent: "#A8352B",
     items: [
-      {
-        name: "Variety Show (1908)",
-        brand: "Ernst Ludwig Kirchner",
-        detail: "print, Abigail Bell",
-        href: "https://abigailbell.com/collections/portraits/products/kirchner-variety-show-print-1908",
-        note: "brings me so much joy",
-        staple: true,
-      },
-      {
-        name: "Red Sky at Night",
-        brand: "Maria Murphy",
-        detail: "print, PSTR Studio",
-        href: "https://www.pstrstudio.com/products/maria-murphy-red-sky-at-night",
-      },
       { name: "Bluets", brand: "Maggie Nelson", href: "https://link.amazon/B00oNEBRX", kind: "amazon" },
       { name: "I Who Have Never Known Men", brand: "Jacqueline Harpman", href: "https://link.amazon/B08lTQQ9V", kind: "amazon" },
       { name: "The Septembers of Shiraz", brand: "Dalia Sofer", href: "https://link.amazon/B09jTp4xE", kind: "amazon" },
