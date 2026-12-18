@@ -24,6 +24,7 @@ const VALID_CATEGORIES = new Set([
   "sun",
   "solo",
   "cozy",
+  "shops",
 ]);
 
 // SF bounding box for Nominatim viewbox bias
