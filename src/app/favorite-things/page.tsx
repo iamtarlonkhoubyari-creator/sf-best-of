@@ -178,9 +178,9 @@ export default function FavoriteThings() {
           i&rsquo;m still eyeing.
         </p>
         <p className="text-xs opacity-60 leading-relaxed mt-2 max-w-2xl">
-          Some links are affiliate or referral links, marked next to each one. If you
-          buy through them i may earn a commission or credit.
-          {hasAmazon && <> {AMAZON_STATEMENT}</>}
+          some of these links are affiliate links 🙂 they&rsquo;re marked next to each
+          one, and if you buy through them i may earn a small commission or referral
+          credit. {hasAmazon && AMAZON_STATEMENT}
         </p>
       </header>
 
