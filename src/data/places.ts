@@ -328,6 +328,11 @@ export const PLACES: Place[] = [
   { id: "frenzy-faire", name: "Frenzy Faire", category: "shops", lat: 37.8008, lng: -122.4074, address: "484 Union St", note: "handmade ceramics + vintage, Thu–Sun", addedAt: "2026-12-18" },
   { id: "nest", name: "Nest", category: "shops", lat: 37.7908, lng: -122.4341, address: "2300 Fillmore St", note: "bohemian home goods + gifts", addedAt: "2026-12-18" },
   { id: "cheese-plus-shop", name: "Cheese Plus", category: "shops", lat: 37.7951, lng: -122.4218, address: "2001 Polk St", note: "cheese, wine, and the Funky Chicken sandwich", addedAt: "2026-12-18" },
+  { id: "rare-device", name: "Rare Device", category: "shops", lat: 37.7751, lng: -122.4377, address: "600 Divisadero St", note: "design gifts, prints, ceramics + a small gallery", addedAt: "2026-12-18" },
+  { id: "lost-art-salon", name: "Lost Art Salon", category: "shops", lat: 37.7700, lng: -122.4178, address: "245 S Van Ness Ave #303", note: "20th-century art archive, affordable originals, Tue–Sat", addedAt: "2026-12-18" },
+  { id: "super-simple", name: "Super Simple", category: "shops", lat: 37.7592, lng: -122.4211, address: "855 Valencia St", note: "warm-minimalist furniture, lighting + objects", addedAt: "2026-12-18" },
+  { id: "golden-hour", name: "The Golden Hour", category: "shops", lat: 37.7829, lng: -122.4609, address: "147 Clement St", note: "curated vintage clothes + jewelry", addedAt: "2026-12-18" },
+  { id: "park-life", name: "Park Life", category: "shops", lat: 37.7832, lng: -122.4617, address: "220 Clement St", note: "art books, prints, SF gifts", addedAt: "2026-12-18" },
 // <ADD_PLACES_HERE>  ← do not remove. `npm run add` inserts new entries above this line.
 ];
 
