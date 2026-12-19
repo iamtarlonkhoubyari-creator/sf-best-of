@@ -191,7 +191,7 @@ export const FAVORITES: FavoriteCategory[] = [
     id: "wellness",
     title: "wellness",
     disclosure:
-      "I may receive a referral credit if you sign up through my Function Health or Oura link.",
+      "I may receive a referral credit if you sign up through my Function Health or Oura link, and may earn a commission through the links marked Amazon affiliate link.",
     tint: "#DDF3E8",
     accent: "#2E7A57",
     items: [
@@ -230,13 +230,25 @@ export const FAVORITES: FavoriteCategory[] = [
         image: "https://perelelhealth.com/cdn/shop/files/HormonalBalanceSupport_MainImage.png?v=1793587864",
         fit: "contain",
       },
+      {
+        name: "Cysteplus (NAC)",
+        brand: "Thorne",
+        href: "https://link.amazon/B0eONZMCD",
+        kind: "amazon",
+      },
+      {
+        name: "Hair growth supplement",
+        brand: "Nutrafol",
+        href: "https://link.amazon/B03VEs3B1",
+        kind: "amazon",
+      },
     ],
   },
   {
     id: "home",
     title: "home, hosting & tech",
     disclosure:
-      "I may receive a referral credit through the Our Place referral link and may earn a commission through the Amazon TV link.",
+      "I may receive a referral credit through the Our Place referral link and may earn a commission through the links marked Amazon affiliate link.",
     tint: "#EEE2F6",
     accent: "#6E3F8C",
     items: [
@@ -362,6 +374,14 @@ export const FAVORITES: FavoriteCategory[] = [
         ],
         image: "https://www.ikea.com/us/en/images/products/fado-table-lamp-white__0606976_pe682645_s5.jpg",
         fit: "contain",
+      },
+      {
+        name: "Smartphone photo printer",
+        brand: "Kodak",
+        options: [
+          { label: "printer", href: "https://link.amazon/B01paa8sk", kind: "amazon" },
+          { label: "refill cartridges", href: "https://link.amazon/B0aegHGcG", kind: "amazon" },
+        ],
       },
     ],
   },
