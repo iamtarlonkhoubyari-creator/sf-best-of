@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORIES, PLACES, type CategoryId, type Place } from "@/data/places";
 import BridgeIcon from "@/components/BridgeIcon";
 import Link from "next/link";
+import BouncyText from "@/components/BouncyText";
 
 // Leaflet uses window — load only on the client.
 const Map = dynamic(() => import("@/components/Map"), {
@@ -376,7 +377,7 @@ export default function Home() {
       <header className="px-4 pt-5 pb-4 sm:px-8 sm:pt-7 z-[1000]">
         <BridgeIcon className="w-36 sm:w-56 h-auto -mb-2 -ml-1 -rotate-1" />
         <h1 className="font-display text-4xl sm:text-6xl leading-[1] font-semibold">
-          <span className="accent-underline">best of SF</span>{" "}
+          <span className="accent-underline"><BouncyText text="best of SF" /></span>{" "}
           <span className="italic font-normal" style={{ color: "#708238" }}>
             (tarlon&rsquo;s version)
           </span>
@@ -398,11 +399,11 @@ export default function Home() {
           />
           <Link
             href="/favorite-things"
-            className="inline-flex items-center gap-1.5 text-[12px] px-3 py-1 rounded-full border border-[var(--ink)]/20 bg-[var(--paper)] hover:border-[var(--ink)]/60 transition"
+            className="press-3d inline-flex items-center gap-1.5 whitespace-nowrap text-[12px] px-3 py-1 rounded-full border border-[var(--ink)]/20 bg-[var(--paper)]"
           >
             <span className="text-[var(--rose)]" aria-hidden>♥</span>
             <span className="font-display italic">t&rsquo;s favorite things</span>
-            <span className="text-[var(--ink)]/50">· the gift guide →</span>
+            <span className="text-[var(--ink)]/50"><span className="hidden sm:inline">· the gift guide </span>→</span>
           </Link>
         </div>
       </header>
@@ -602,7 +603,7 @@ export default function Home() {
 
         <section
           ref={mapSectionRef}
-          className="order-1 md:order-2 relative flex-1 min-h-[55vh] md:min-h-0 scroll-mt-3 rounded-3xl overflow-hidden border-2 border-[var(--ink)]/10 shadow-[0_10px_40px_-10px_rgba(46,36,56,0.25)]"
+          className="order-1 md:order-2 relative flex-1 min-h-[55vh] md:min-h-0 scroll-mt-3 rounded-3xl overflow-hidden border-2 border-[var(--ink)]/10 depth-frame map-rise"
         >
           <Map
             visible={visiblePlaces}
@@ -908,7 +909,7 @@ function SocialLink({
       target="_blank"
       rel="noreferrer"
       aria-label={label}
-      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--paper)] border border-[var(--ink)]/15 text-xs font-medium hover:bg-[var(--ink)] hover:text-white transition"
+      className="press-3d inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--paper)] border border-[var(--ink)]/15 text-xs font-medium hover:bg-[var(--ink)] hover:text-white"
     >
       <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
         <path d={svgPath} />
