@@ -235,12 +235,14 @@ export const FAVORITES: FavoriteCategory[] = [
         brand: "Thorne",
         href: "https://link.amazon/B0eONZMCD",
         kind: "amazon",
+        staple: true,
       },
       {
         name: "Hair growth supplement",
         brand: "Nutrafol",
         href: "https://link.amazon/B03VEs3B1",
         kind: "amazon",
+        staple: true,
       },
     ],
   },
@@ -378,6 +380,7 @@ export const FAVORITES: FavoriteCategory[] = [
       {
         name: "Smartphone photo printer",
         brand: "Kodak",
+        staple: true,
         options: [
           { label: "printer", href: "https://link.amazon/B01paa8sk", kind: "amazon" },
           { label: "refill cartridges", href: "https://link.amazon/B0aegHGcG", kind: "amazon" },
