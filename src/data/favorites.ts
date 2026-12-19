@@ -496,6 +496,7 @@ export const FAVORITES: FavoriteCategory[] = [
         detail: "double deck, one-off listing",
         href: "https://www.ebay.com/itm/198084257552",
         note: "very nostalgic to me - I collect decks of cards so anything nostalgic and homey, I like to source them from Ebay or vintage stores",
+        staple: true,
         image: "https://i.ebayimg.com/images/g/1bkAAeSwXUpphi9L/s-l1600.jpg",
         fit: "cover",
       },
@@ -554,6 +555,15 @@ export const FAVORITES: FavoriteCategory[] = [
       { name: "The Septembers of Shiraz", brand: "Dalia Sofer", href: "https://link.amazon/B09jTp4xE", kind: "amazon" },
       { name: "Want: Sexual Fantasies by Anonymous", brand: "collected by Gillian Anderson", href: "https://link.amazon/B0bTkZfw2", kind: "amazon" },
       { name: "The Lion Women of Tehran", brand: "Marjan Kamali", href: "https://link.amazon/B05rhx2j6", kind: "amazon" },
+      { name: "Tuesdays with Morrie", brand: "Mitch Albom", href: "https://link.amazon/B06GrpJrZ", kind: "amazon", staple: true },
+      {
+        name: "Cheap Therapist Says You're Insane",
+        brand: "Mark Brennan Rosenberg",
+        href: "https://link.amazon/B09dfOS0S",
+        kind: "amazon",
+        staple: true,
+        note: "such a funny book to me",
+      },
     ],
   },
 ];
