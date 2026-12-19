@@ -347,6 +347,13 @@ export const FAVORITES: FavoriteCategory[] = [
         image: "https://image.hm.com/assets/hm/07/fd/07fd8f331509807e6589880c797015ecfbe45a5a.jpg?imwidth=1260",
         fit: "cover",
       },
+      {
+        name: "Vintage swan place card holders",
+        brand: "MaimaiCollectible on Etsy",
+        href: "https://www.etsy.com/listing/4442675680/vintage-swan-shaped-place-card-holders",
+        image: "https://i.etsystatic.com/56776182/r/il/6b2e44/7611941488/il_1080xN.7611941488_9vnl.jpg",
+        fit: "cover",
+      },
     ],
   },
   {
@@ -378,6 +385,14 @@ export const FAVORITES: FavoriteCategory[] = [
         href: "https://www2.hm.com/en_us/productpage.1345299001.html",
         image: "https://image.hm.com/assets/hm/50/a6/50a6d35755ad33c90671be906bbdb8156b1f23cf.jpg?imwidth=1260",
         fit: "cover",
+      },
+      {
+        name: "Vintage brass clam shell bookends",
+        brand: "1stDibs",
+        detail: "1960s–70s",
+        href: "https://www.1stdibs.com/furniture/more-furniture-collectibles/home-accents/bookends/vintage-brass-clam-shell-bookends-1960s-70s-coastal-decor/id-f_53391532/",
+        image: "https://a.1stdibscdn.com/vintage-brass-clam-shell-bookends-1960s-70s-coastal-decor-for-sale/f_8134/1796055698218/mobilejpegupload_FE22242F515A4E34ACE01D3F4707B3EA_master_bg_processed.jpg?width=768",
+        fit: "contain",
       },
     ],
   },
