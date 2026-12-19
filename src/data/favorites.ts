@@ -369,6 +369,15 @@ export const FAVORITES: FavoriteCategory[] = [
         image: "https://cdn.shopify.com/s/files/1/1342/4137/files/colette-slingback-black-nappa-leopard-haircalf-profile.jpg?v=1786468782",
         fit: "contain",
       },
+      {
+        name: "System Tote 13-inch",
+        brand: "Cuyana",
+        href: "https://cuyana.com/products/system-tote-13-inch-v2",
+        note: "a great work tote",
+        staple: true,
+        image: "https://cdn.shopify.com/s/files/1/0712/5054/2907/products/FA21_SystemTote13_Caramel_Hero_2977_ABC.jpg?v=1687316861",
+        fit: "contain",
+      },
     ],
   },
   {
