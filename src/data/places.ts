@@ -339,6 +339,12 @@ export const PLACES: Place[] = [
   { id: "the-perish-trust", name: "The Perish Trust", category: "shops", lat: 37.7764, lng: -122.4379, address: "728 Divisadero St", note: "antiques, apothecary + oddities next to The Mill", addedAt: "2026-12-18" },
   { id: "march-sf", name: "MARCH", category: "shops", lat: 37.7885, lng: -122.4435, address: "3075 Sacramento St", note: "kitchen + tabletop heaven", addedAt: "2026-12-18" },
 { id: "narrative-oakland", name: "Narrative", category: "shops", lat: 37.7974, lng: -122.2792, address: "590 2nd St, Oakland", note: "huge vintage design collective in Jack London Square, worth the trip across the bridge", addedAt: "2026-12-18" },
+{ id: "painted-leopard", name: "Painted Leopard Coffee", category: "cappuccinos", lat: 37.7883, lng: -122.4060, address: "253 Post St", note: "inside The RealReal, Union Square", addedAt: "2026-12-19" },
+{ id: "painted-leopard-solo", name: "Painted Leopard Coffee", category: "solo", lat: 37.7883, lng: -122.4060, address: "253 Post St", note: "inside The RealReal, Union Square", addedAt: "2026-12-19" },
+{ id: "club-darc-breakup", name: "Club Darc", category: "breakup", lat: 37.7757, lng: -122.3861, address: "Pier 48, Shed A", note: "Goldenvoice's warehouse club by Oracle Park", addedAt: "2026-12-19" },
+{ id: "club-darc-crash", name: "Club Darc", category: "crash", lat: 37.7757, lng: -122.3861, address: "Pier 48, Shed A", note: "Goldenvoice's warehouse club by Oracle Park", addedAt: "2026-12-19" },
+{ id: "fitness-sf-polk-breakup", name: "FITNESS SF Polk", category: "breakup", lat: 37.7944, lng: -122.4213, address: "1600 Jackson St", note: "Polk Gulch", addedAt: "2026-12-19" },
+{ id: "fitness-sf-polk-crash", name: "FITNESS SF Polk", category: "crash", lat: 37.7944, lng: -122.4213, address: "1600 Jackson St", note: "Polk Gulch", addedAt: "2026-12-19" },
 // <ADD_PLACES_HERE>  ← do not remove. `npm run add` inserts new entries above this line.
 ];
 
