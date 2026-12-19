@@ -308,6 +308,11 @@ export const FAVORITES: FavoriteCategory[] = [
         href: "https://www.pstrstudio.com/products/maria-murphy-red-sky-at-night",
       },
       {
+        name: "Hand-painted silk bojagi wall hanging",
+        brand: "Etsy",
+        href: "https://www.etsy.com/listing/1666013777/hand-painted-silk-bojagi-wall-hanging?ref=user_profile",
+      },
+      {
         name: "Backgammon sets",
         brand: "Jonathan Adler",
         href: "https://jonathanadler.com/collections/backgammon-sets",
