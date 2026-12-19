@@ -6,12 +6,12 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { AMAZON_STATEMENT, FAVORITES } from "@/data/favorites";
 
 export const metadata: Metadata = {
-  title: "t's favorite things (the gift guide) — best of SF",
+  title: "tt's favorite things (the gift guide) — best of SF",
   description:
     "Tarlon's gift guide: the things I own, use and swear by, plus a few wishlist picks.",
   alternates: { canonical: "/favorite-things" },
   openGraph: {
-    title: "t's favorite things (the gift guide)",
+    title: "tt's favorite things (the gift guide)",
     description: "The things I own, use and swear by, plus a few wishlist picks.",
     url: "https://sfbestof.com/favorite-things",
     siteName: "best of SF",
@@ -37,7 +37,7 @@ export default function FavoriteThings() {
           <ThemeToggle />
         </div>
         <h1 className="font-display text-4xl sm:text-6xl leading-[1] font-semibold mt-6">
-          t&rsquo;s favorite things{" "}
+          tt&rsquo;s favorite things{" "}
           <span className="italic font-normal" style={{ color: "var(--accent)" }}>
             (the gift guide)
           </span>
