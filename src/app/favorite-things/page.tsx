@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BridgeIcon from "@/components/BridgeIcon";
+import BouncyText from "@/components/BouncyText";
+import RevealObserver from "@/components/RevealObserver";
+import TiltCard from "@/components/TiltCard";
 import {
   AMAZON_STATEMENT,
   FAVORITES,
@@ -51,7 +54,7 @@ function ShopLink({
         href={href}
         target="_blank"
         rel={relFor(kind)}
-        className="inline-flex items-center gap-1 text-[12px] font-medium px-3 py-1.5 rounded-full bg-[var(--paper)] border border-[var(--ink)]/15 hover:border-[var(--ink)]/60 transition"
+        className="press-3d inline-flex items-center gap-1 text-[12px] font-medium px-3 py-1.5 rounded-full bg-[var(--paper)] border border-[var(--ink)]/15"
         style={{ color: accent }}
       >
         {label} <span aria-hidden>↗</span>
@@ -65,10 +68,10 @@ function ShopLink({
   );
 }
 
-function Card({ item, cat }: { item: Favorite; cat: FavoriteCategory }) {
+function Card({ item, cat, index }: { item: Favorite; cat: FavoriteCategory; index: number }) {
   const hasLink = Boolean(item.href || item.options?.length);
   return (
-    <li className="flex flex-col rounded-2xl border border-[var(--ink)]/10 bg-[var(--paper)] overflow-hidden">
+    <TiltCard index={index} className="flex flex-col rounded-2xl border-2 bg-[var(--paper)] overflow-hidden">
       {/* the "product shot" — a photo if one's been added, otherwise a typographic tile */}
       <div
         className="relative aspect-[2/1] sm:aspect-[3/2] flex flex-col justify-end p-4"
@@ -143,7 +146,7 @@ function Card({ item, cat }: { item: Favorite; cat: FavoriteCategory }) {
           )}
         </div>
       </div>
-    </li>
+    </TiltCard>
   );
 }
 
@@ -154,6 +157,7 @@ export default function FavoriteThings() {
 
   return (
     <main className="relative flex flex-col flex-1 min-h-screen">
+      <RevealObserver />
       <header className="px-4 pt-5 pb-2 sm:px-8 sm:pt-7 max-w-6xl w-full mx-auto">
         <Link
           href="/"
@@ -166,7 +170,7 @@ export default function FavoriteThings() {
         </Link>
         <BridgeIcon className="w-28 sm:w-40 h-auto mt-3 -mb-2 -ml-1 -rotate-1" />
         <h1 className="font-display text-4xl sm:text-6xl leading-[1] font-semibold">
-          <span className="accent-underline">t&rsquo;s favorite things</span>{" "}
+          <span className="accent-underline"><BouncyText text="t’s favorite things" /></span>{" "}
           <span className="italic font-normal" style={{ color: GREEN }}>
             (the gift guide)
           </span>
@@ -194,7 +198,7 @@ export default function FavoriteThings() {
             <li key={c.id} className="shrink-0">
               <a
                 href={`#${c.id}`}
-                className="inline-flex items-baseline gap-1.5 text-[13px] px-3 py-1 rounded-full border border-[var(--ink)]/15 bg-[var(--paper)] hover:border-[var(--ink)]/50 transition"
+                className="press-3d inline-flex items-baseline gap-1.5 text-[13px] px-3 py-1 rounded-full border border-[var(--ink)]/15 bg-[var(--paper)]"
               >
                 <span className="text-[10px] text-[var(--ink)]/45 tabular-nums">
                   {String(i + 1).padStart(2, "0")}
@@ -209,7 +213,7 @@ export default function FavoriteThings() {
       <div className="max-w-6xl w-full mx-auto px-4 sm:px-8 pb-16">
         {FAVORITES.map((cat, i) => (
           <section key={cat.id} id={cat.id} className="scroll-mt-16 pt-10 sm:pt-14">
-            <div className="flex items-baseline gap-3 border-b border-[var(--ink)]/15 pb-3">
+            <div className="reveal flex items-baseline gap-3 border-b border-[var(--ink)]/15 pb-3">
               <span
                 className="font-display text-sm tabular-nums"
                 style={{ color: cat.accent }}
@@ -232,8 +236,8 @@ export default function FavoriteThings() {
               <p className="text-xs text-[var(--ink)]/55 mt-2 max-w-3xl">{cat.disclosure}</p>
             )}
             <ul className="mt-5 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-              {cat.items.map((item) => (
-                <Card key={item.name} item={item} cat={cat} />
+              {cat.items.map((item, j) => (
+                <Card key={item.name} item={item} cat={cat} index={j} />
               ))}
             </ul>
           </section>
