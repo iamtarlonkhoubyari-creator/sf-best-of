@@ -423,7 +423,7 @@ export default function Home() {
           >
             <Icon name="Gift" size={13} className="text-[var(--rose)]" />
             <span>
-              <span className="hidden sm:inline">t&rsquo;s favorite things · </span>gift guide
+              <span className="hidden sm:inline">tt&rsquo;s favorite things · </span>gift guide
             </span>
           </Link>
         </div>
