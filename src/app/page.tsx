@@ -5,7 +5,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORIES, PLACES, type CategoryId, type Place } from "@/data/places";
 import BridgeIcon from "@/components/BridgeIcon";
 import Link from "next/link";
-import BouncyText from "@/components/BouncyText";
+import Icon, { type IconName } from "@/components/Icon";
+import ThemeToggle from "@/components/ThemeToggle";
 
 // Leaflet uses window — load only on the client.
 const Map = dynamic(() => import("@/components/Map"), {
@@ -141,6 +142,24 @@ const VENDOR_LINKS: {
       "Live event painting — she captures your event on canvas while it happens. Unreal party trick.",
   },
 ];
+
+const HOUSING_ICONS: Record<string, IconName> = {
+  "listingsproject.com": "Newspaper",
+  "directorysf.com": "BookUser",
+  "@theapartmentplugsf": "Camera",
+  craigslist: "ClipboardList",
+  "hotpads.com": "Map",
+};
+
+const VENDOR_ICONS: Record<string, IconName> = {
+  swag: "Shirt",
+  catering: "UtensilsCrossed",
+  "custom cookies": "Cookie",
+  "private chefs": "ChefHat",
+  "bar catering": "Wine",
+  "mobile bar": "Martini",
+  "live painting": "Palette",
+};
 
 const PLACEHOLDERS = [
   "search…",
@@ -374,11 +393,12 @@ export default function Home() {
       </div>
 
       {/* Header */}
-      <header className="px-4 pt-5 pb-4 sm:px-8 sm:pt-7 z-[1000]">
+      <header className="relative px-4 pt-5 pb-4 sm:px-8 sm:pt-7 z-[1000]">
+        <ThemeToggle className="absolute right-4 top-5 sm:right-8 sm:top-7" />
         <BridgeIcon className="w-36 sm:w-56 h-auto -mb-2 -ml-1 -rotate-1" />
         <h1 className="font-display text-4xl sm:text-6xl leading-[1] font-semibold">
-          <span className="accent-underline"><BouncyText text="best of SF" /></span>{" "}
-          <span className="italic font-normal" style={{ color: "#708238" }}>
+          <span className="accent-underline">best of SF</span>{" "}
+          <span className="italic font-normal" style={{ color: "var(--accent)" }}>
             (tarlon&rsquo;s version)
           </span>
         </h1>
@@ -399,17 +419,18 @@ export default function Home() {
           />
           <Link
             href="/favorite-things"
-            className="press-3d inline-flex items-center gap-1.5 whitespace-nowrap text-[12px] px-3 py-1 rounded-full border border-[var(--ink)]/20 bg-[var(--paper)]"
+            className="chip whitespace-nowrap text-xs font-medium px-3 py-1.5"
           >
-            <span className="text-[var(--rose)]" aria-hidden>♥</span>
-            <span className="font-display italic">t&rsquo;s favorite things</span>
-            <span className="text-[var(--ink)]/50"><span className="hidden sm:inline">· the gift guide </span>→</span>
+            <Icon name="Gift" size={13} className="text-[var(--rose)]" />
+            <span>
+              <span className="hidden sm:inline">t&rsquo;s favorite things · </span>gift guide
+            </span>
           </Link>
         </div>
       </header>
 
       {/* Body: sidebar + map */}
-      <div className="flex-1 flex flex-col md:flex-row gap-3 md:gap-5 px-4 sm:px-8 pb-4 min-h-0">
+      <div className="flex-1 flex flex-col md:flex-row gap-3 md:gap-5 px-4 sm:px-8 pb-4 md:min-h-0">
         <aside className="order-2 md:order-1 md:w-60 lg:w-72 shrink-0 z-[1000] md:overflow-y-auto md:max-h-full no-scrollbar md:pb-2">
           {/* Search input */}
           <div className="relative mb-1.5">
@@ -469,7 +490,7 @@ export default function Home() {
               label="all"
               count={totalCount}
               newCount={newTotal}
-              color="#2E2438"
+              color="var(--ink)"
               active={!showNewOnly && allActive}
               onClick={selectAll}
             />
@@ -489,121 +510,44 @@ export default function Home() {
           </ol>
 
           {/* Resources — non-map links, collapsible */}
-          <div className="mt-5 pt-4 border-t border-[var(--ink)]/10">
-            <button
-              onClick={() => setHousingOpen((o) => !o)}
-              className="housing-toggle w-full flex items-center justify-between gap-2 px-2.5 py-2 -mx-2 rounded-xl bg-[var(--ink)]/5 hover:bg-[var(--ink)]/10 active:scale-[0.99] transition group"
-              aria-expanded={housingOpen}
-            >
-              <h3 className="font-display italic text-sm text-[var(--ink)] group-hover:translate-x-0.5 transition">
-                finding a place to live in SF
-              </h3>
-              <span className="flex items-center gap-2">
-                <span className="text-[10px] uppercase tracking-[0.14em] text-[var(--ink)]/55 font-semibold">
-                  {housingOpen ? "hide" : `show ${HOUSING_LINKS.length}`}
-                </span>
-                <span
-                  className={`text-[11px] grid place-items-center w-5 h-5 rounded-full bg-[var(--ink)] text-white transition-transform duration-300 ${housingOpen ? "rotate-180" : ""}`}
-                  aria-hidden
-                >
-                  ▾
-                </span>
-              </span>
-            </button>
-            <div className={`housing-list mt-2 ${housingOpen ? "is-open" : ""}`}>
-              <p className="text-[11px] text-[var(--ink)]/65 italic mb-3 leading-snug px-1">
-                {HOUSING_INTRO}
-              </p>
-              <ul className="space-y-3">
-                {HOUSING_LINKS.map((link) => (
-                  <li key={link.label} className="housing-card">
-                    <div className="flex items-baseline justify-between gap-2 mb-0.5">
-                      <span className="font-display italic text-base text-[var(--ink)] leading-tight">
-                        {link.label}
-                      </span>
-                      {link.href ? (
-                        <a
-                          href={link.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="housing-visit text-[10px] uppercase tracking-[0.12em] font-semibold text-[var(--ink)]/55 hover:text-[var(--ink)] transition shrink-0"
-                        >
-                          visit ↗
-                        </a>
-                      ) : (
-                        <span className="text-[10px] uppercase tracking-[0.12em] text-[var(--ink)]/35 shrink-0">
-                          fb group
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-[11px] text-[var(--ink)]/60 leading-snug">
-                      {link.description}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* Vendors — referral links, collapsible */}
-          <div className="mt-4 pt-4 border-t border-[var(--ink)]/10">
-            <button
-              onClick={() => setVendorsOpen((o) => !o)}
-              className="housing-toggle w-full flex items-center justify-between gap-2 px-2.5 py-2 -mx-2 rounded-xl bg-[var(--ink)]/5 hover:bg-[var(--ink)]/10 active:scale-[0.99] transition group"
-              aria-expanded={vendorsOpen}
-            >
-              <h3 className="font-display italic text-sm text-[var(--ink)] group-hover:translate-x-0.5 transition">
-                vendors i actually use
-              </h3>
-              <span className="flex items-center gap-2">
-                <span className="text-[10px] uppercase tracking-[0.14em] text-[var(--ink)]/55 font-semibold">
-                  {vendorsOpen ? "hide" : `show ${VENDOR_LINKS.length}`}
-                </span>
-                <span
-                  className={`text-[11px] grid place-items-center w-5 h-5 rounded-full bg-[var(--ink)] text-white transition-transform duration-300 ${vendorsOpen ? "rotate-180" : ""}`}
-                  aria-hidden
-                >
-                  ▾
-                </span>
-              </span>
-            </button>
-            <div className={`housing-list mt-2 ${vendorsOpen ? "is-open" : ""}`}>
-              <p className="text-[11px] text-[var(--ink)]/65 italic mb-3 leading-snug px-1">
-                {VENDORS_INTRO}
-              </p>
-              <ul className="space-y-3">
-                {VENDOR_LINKS.map((link) => (
-                  <li key={link.label} className="housing-card">
-                    <div className="flex items-baseline justify-between gap-2 mb-0.5">
-                      <span className="font-display italic text-base text-[var(--ink)] leading-tight">
-                        {link.label}
-                        <span className="ml-1.5 text-[9px] not-italic font-sans uppercase tracking-[0.12em] text-[var(--ink)]/40">
-                          {link.tag}
-                        </span>
-                      </span>
-                      <a
-                        href={link.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="housing-visit text-[10px] uppercase tracking-[0.12em] font-semibold text-[var(--ink)]/55 hover:text-[var(--ink)] transition shrink-0"
-                      >
-                        visit ↗
-                      </a>
-                    </div>
-                    <p className="text-[11px] text-[var(--ink)]/60 leading-snug">
-                      {link.description}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="mt-5 pt-4 border-t border-[var(--ink)]/10 space-y-2.5">
+            <ResourceSection
+              title="finding a place to live in SF"
+              icon="House"
+              color="var(--ocean)"
+              intro={HOUSING_INTRO}
+              open={housingOpen}
+              onToggle={() => setHousingOpen((o) => !o)}
+              items={HOUSING_LINKS.map((l) => ({
+                label: l.label,
+                href: l.href,
+                description: l.description,
+                icon: HOUSING_ICONS[l.label] ?? "Users",
+                tag: l.href ? undefined : "fb group",
+              }))}
+            />
+            <ResourceSection
+              title="vendors i actually use"
+              icon="HandHeart"
+              color="var(--rose)"
+              intro={VENDORS_INTRO}
+              open={vendorsOpen}
+              onToggle={() => setVendorsOpen((o) => !o)}
+              items={VENDOR_LINKS.map((l) => ({
+                label: l.label,
+                href: l.href,
+                description: l.description,
+                icon: VENDOR_ICONS[l.tag] ?? "Store",
+                tag: l.tag,
+              }))}
+            />
           </div>
 
         </aside>
 
         <section
           ref={mapSectionRef}
-          className="order-1 md:order-2 relative flex-1 min-h-[55vh] md:min-h-0 scroll-mt-3 rounded-3xl overflow-hidden border-2 border-[var(--ink)]/10 depth-frame map-rise"
+          className="order-1 md:order-2 relative flex-1 min-h-[55vh] md:min-h-0 scroll-mt-3 rounded-3xl overflow-hidden map-frame"
         >
           <Map
             visible={visiblePlaces}
@@ -750,7 +694,7 @@ function CommandPalette({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl bg-[var(--paper)] rounded-2xl shadow-[0_24px_60px_-12px_rgba(46,36,56,0.45)] border border-[var(--ink)]/10 overflow-hidden"
+        className="w-full max-w-xl bg-[var(--paper)] rounded-2xl shadow-[0_24px_60px_-12px_rgb(var(--shadow-rgb)/0.45)] border border-[var(--ink)]/10 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-2 px-4 py-3 border-b border-[var(--ink)]/8">
@@ -839,7 +783,7 @@ function DetailSheet({
       className="sheet-in fixed inset-x-0 bottom-0 z-[2000] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:max-w-sm"
     >
       <div
-        className="bg-[var(--paper)] rounded-t-3xl sm:rounded-3xl p-5 shadow-[0_-10px_40px_rgba(46,36,56,0.18)] border-2 border-[var(--ink)]/10"
+        className="bg-[var(--paper)] rounded-t-3xl sm:rounded-3xl p-5 shadow-[0_-10px_40px_rgb(var(--shadow-rgb)/0.18)] border-2 border-[var(--ink)]/10"
         style={{ borderTopColor: cat.color }}
       >
         <div className="flex items-start justify-between gap-3">
@@ -909,12 +853,88 @@ function SocialLink({
       target="_blank"
       rel="noreferrer"
       aria-label={label}
-      className="press-3d inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--paper)] border border-[var(--ink)]/15 text-xs font-medium hover:bg-[var(--ink)] hover:text-white"
+      className="chip px-3 py-1.5 text-xs font-medium"
     >
       <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
         <path d={svgPath} />
       </svg>
       {label}
     </a>
+  );
+}
+
+type ResourceItem = {
+  label: string;
+  href?: string;
+  description: string;
+  icon: IconName;
+  tag?: string;
+};
+
+function ResourceSection({
+  title,
+  icon,
+  color,
+  intro,
+  open,
+  onToggle,
+  items,
+}: {
+  title: string;
+  icon: IconName;
+  color: string;
+  intro: string;
+  open: boolean;
+  onToggle: () => void;
+  items: ResourceItem[];
+}) {
+  return (
+    <div style={{ ["--res-color" as string]: color }}>
+      <button onClick={onToggle} className="res-toggle" aria-expanded={open}>
+        <span className="res-icon">
+          <Icon name={icon} size={16} />
+        </span>
+        <span className="flex-1 min-w-0">
+          <span className="block font-display italic text-[15px] leading-tight">{title}</span>
+          <span className="block text-[10px] text-[var(--ink)]/50 mt-0.5">{items.length} picks</span>
+        </span>
+        <Icon name="ChevronDown" size={16} className="res-chevron text-[var(--ink)]/50" />
+      </button>
+      <div className={`housing-list ${open ? "is-open" : ""}`}>
+        <p className="text-[11px] text-[var(--ink)]/60 italic leading-snug px-2 pt-3 pb-1">{intro}</p>
+        <ul className="pt-1">
+          {items.map((item) => {
+            const body = (
+              <>
+                <span className="res-icon !w-7 !h-7 !rounded-lg mt-0.5">
+                  <Icon name={item.icon} size={14} />
+                </span>
+                <span className="flex-1 min-w-0">
+                  <span className="flex items-center gap-1.5 flex-wrap">
+                    <span className="text-[13px] font-medium leading-tight">{item.label}</span>
+                    {item.tag && <span className="res-tag">{item.tag}</span>}
+                  </span>
+                  <span className="block text-[11px] text-[var(--ink)]/60 leading-snug mt-0.5">
+                    {item.description}
+                  </span>
+                </span>
+                {item.href && <Icon name="ArrowUpRight" size={14} className="res-arrow mt-0.5 shrink-0" />}
+              </>
+            );
+            return (
+              <li key={item.label}>
+                {item.href ? (
+                  <a href={item.href} target="_blank" rel="noreferrer" className="res-item">
+                    {body}
+                  </a>
+                ) : (
+                  <div className="res-item">{body}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
   );
 }
