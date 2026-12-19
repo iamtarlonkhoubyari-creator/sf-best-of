@@ -20,12 +20,34 @@ const CLUSTER_MAX_ZOOM = 14;
 // Pins within this many screen pixels of each other get grouped.
 const CLUSTER_RADIUS = 52;
 
+// stable 0–600ms stagger per pin so they rain down instead of landing at once
+function dropDelay(id: string) {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) | 0;
+  return Math.abs(h) % 600;
+}
+
+// Pins drop onto the map for the first few seconds after load.
+function PinsDrop() {
+  const map = useMap();
+  useEffect(() => {
+    const el = map.getContainer();
+    el.classList.add("pins-drop");
+    const t = window.setTimeout(() => el.classList.remove("pins-drop"), 2600);
+    return () => {
+      window.clearTimeout(t);
+      el.classList.remove("pins-drop");
+    };
+  }, [map]);
+  return null;
+}
+
 function buildIcon(emoji: string, color: string, id: string, isNew: boolean) {
   const cls = `emoji-pin${isNew ? " is-new" : ""}`;
   const sparkle = isNew ? `<span class="pin-sparkle">✨</span>` : "";
   return L.divIcon({
     className: "",
-    html: `<div class="${cls}" data-place-id="${id}" style="background:${color};--pin-color:${color}"><span>${emoji}</span>${sparkle}</div>`,
+    html: `<div class="${cls}" data-place-id="${id}" style="background:${color};--pin-color:${color};--d:${dropDelay(id)}ms"><span>${emoji}</span>${sparkle}</div>`,
     iconSize: [38, 38],
     iconAnchor: [19, 38],
     popupAnchor: [0, -34],
@@ -202,6 +224,7 @@ export default function Map({ visible, isNew, onSelect, flyTo = null }: Props) {
       className="h-full w-full"
       zoomControl={false}
     >
+      <PinsDrop />
       <TileLayer
         url={"https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png" + (process.env.NEXT_PUBLIC_CARTO_API_KEY ? "?key=" + process.env.NEXT_PUBLIC_CARTO_API_KEY : "")}
         attribution='&copy; <a href="https://openstreetmap.org">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>'
