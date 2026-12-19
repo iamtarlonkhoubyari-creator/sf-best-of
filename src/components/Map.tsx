@@ -10,6 +10,7 @@ import {
   PLACES,
   SF_CENTER,
 } from "@/data/places";
+import { useIsDark } from "@/components/ThemeToggle";
 
 const categoryById = Object.fromEntries(
   CATEGORIES.map((c) => [c.id, c]),
@@ -192,6 +193,7 @@ type Props = {
 };
 
 export default function Map({ visible, isNew, onSelect, flyTo = null }: Props) {
+  const dark = useIsDark();
   return (
     <MapContainer
       center={SF_CENTER}
@@ -203,7 +205,8 @@ export default function Map({ visible, isNew, onSelect, flyTo = null }: Props) {
       zoomControl={false}
     >
       <TileLayer
-        url={"https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png" + (process.env.NEXT_PUBLIC_CARTO_API_KEY ? "?key=" + process.env.NEXT_PUBLIC_CARTO_API_KEY : "")}
+        key={dark ? "dark" : "light"}
+        url={`https://{s}.basemaps.cartocdn.com/rastertiles/${dark ? "dark_all" : "voyager"}/{z}/{x}/{y}{r}.png` + (process.env.NEXT_PUBLIC_CARTO_API_KEY ? "?key=" + process.env.NEXT_PUBLIC_CARTO_API_KEY : "")}
         attribution='&copy; <a href="https://openstreetmap.org">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>'
       />
       <FlyController target={flyTo} />
