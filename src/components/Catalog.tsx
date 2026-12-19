@@ -203,6 +203,7 @@ export default function Catalog() {
   return (
     <>
       {/* toolbar */}
+      <div id="guide-top" className="scroll-mt-0" />
       <div className="sticky top-0 z-20 bg-[color-mix(in_srgb,var(--bg)_88%,transparent)] backdrop-blur-md border-b border-[var(--ink)]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex flex-col gap-2.5">
           <div className="flex items-center gap-2">
@@ -238,12 +239,12 @@ export default function Catalog() {
               ))}
             </div>
           </div>
-          <div className="flex gap-1.5 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
+          <div className="flex flex-wrap gap-1.5">
             {[{ id: "all", title: "everything", n: ALL.length }, ...FAVORITES.map((c) => ({ id: c.id, title: c.title, n: c.items.length }))].map(
               (c) => (
                 <button
                   key={c.id}
-                  onClick={() => setCatId(c.id)}
+                  onClick={() => { setCatId(c.id); setQ(""); setOwnedOnly(false); const top = document.getElementById("guide-top"); if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView({ behavior: "smooth" }); }}
                   aria-pressed={catId === c.id}
                   className={`shrink-0 inline-flex items-baseline gap-1.5 rounded-full px-3 py-1.5 text-[13px] border transition ${
                     catId === c.id
