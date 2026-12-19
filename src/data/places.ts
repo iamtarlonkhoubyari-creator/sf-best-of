@@ -345,6 +345,8 @@ export const PLACES: Place[] = [
 { id: "club-darc-crash", name: "Club Darc", category: "crash", lat: 37.7757, lng: -122.3861, address: "Pier 48, Shed A", note: "Goldenvoice's warehouse club by Oracle Park", addedAt: "2026-12-19" },
 { id: "fitness-sf-polk-breakup", name: "FITNESS SF Polk", category: "breakup", lat: 37.7944, lng: -122.4213, address: "1600 Jackson St", note: "Polk Gulch", addedAt: "2026-12-19" },
 { id: "fitness-sf-polk-crash", name: "FITNESS SF Polk", category: "crash", lat: 37.7944, lng: -122.4213, address: "1600 Jackson St", note: "Polk Gulch", addedAt: "2026-12-19" },
+{ id: "relove-oakland", name: "ReLove Oakland", category: "shops", lat: 37.8124, lng: -122.2470, address: "3258 Grand Ave, Oakland", note: "Grand Lake — two floors of vintage + designer resale", addedAt: "2026-12-19" },
+{ id: "harper-67", name: "Harper 67", category: "shops", lat: 37.7977, lng: -122.4354, address: "3044 Fillmore St", note: "pink boutique — 90s/Y2K vintage + modern resale", addedAt: "2026-12-19" },
 // <ADD_PLACES_HERE>  ← do not remove. `npm run add` inserts new entries above this line.
 ];
 
