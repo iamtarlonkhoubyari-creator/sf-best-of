@@ -350,6 +350,8 @@ export const PLACES: Place[] = [
 { id: "sf-rock-posters", name: "SF Rock Posters & Collectibles", category: "shops", lat: 37.8018, lng: -122.4114, address: "1851 Powell St", note: "vintage concert posters, North Beach", addedAt: "2026-12-19" },
 { id: "friend-of-a-friend", name: "Friend of a Friend", category: "shops", lat: 37.8012, lng: -122.4116, address: "705 Columbus Ave", note: "wine + snacks shop, North Beach", addedAt: "2026-12-19" },
 { id: "needles-and-pens", name: "Needles & Pens", category: "shops", lat: 37.7545, lng: -122.4208, address: "1173 Valencia St", note: "zines, artist books + handmade goods", addedAt: "2026-12-19" },
+{ id: "demain", name: "deMain", category: "shops", lat: 37.7616, lng: -122.4107, address: "2865 18th St", note: "womenswear concept store, indie labels", addedAt: "2026-12-19" },
+{ id: "gravel-and-gold", name: "Gravel & Gold", category: "shops", lat: 37.7571, lng: -122.4205, address: "3266 21st St", note: "house line + local makers, Mission", addedAt: "2026-12-19" },
 // <ADD_PLACES_HERE>  ← do not remove. `npm run add` inserts new entries above this line.
 ];
 
