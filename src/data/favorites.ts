@@ -1,4 +1,4 @@
-// t's favorite things — the gift guide.
+// tt's favorite things — the gift guide.
 // One file to edit: add a link by filling in `href`, add a product by adding an item.
 // An item with no `href` (and no `options`) shows as "link coming soon".
 
@@ -409,14 +409,6 @@ export const FAVORITES: FavoriteCategory[] = [
         image: "https://i.etsystatic.com/29673539/r/il/6e5909/6401491693/il_1080xN.6401491693_7h3a.jpg",
         fit: "cover",
       },
-    ],
-  },
-  {
-    id: "game-night",
-    title: "game night",
-    tint: "#DCEAFA",
-    accent: "#2B64A8",
-    items: [
       {
         name: "Vintage 1983 KEM mallard duck playing cards",
         brand: "eBay",
