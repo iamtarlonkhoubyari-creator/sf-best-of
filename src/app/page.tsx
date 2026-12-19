@@ -237,6 +237,7 @@ export default function Home() {
   const [bannerDismissed, setBannerDismissed] = useState(false);
   const [housingOpen, setHousingOpen] = useState(false);
   const [vendorsOpen, setVendorsOpen] = useState(false);
+  const [view, setView] = useState<"map" | "list">("map");
   const { isNew } = useNewSinceLastVisit();
   const mapSectionRef = useRef<HTMLElement | null>(null);
 
@@ -555,6 +556,28 @@ export default function Home() {
             onSelect={setSelected}
             flyTo={flyTo}
           />
+          {view === "list" && (
+            <PlaceList places={visiblePlaces} isNew={isNew} onSelect={setSelected} />
+          )}
+          <div
+            className="absolute top-3 right-3 z-[1100] flex rounded-full border border-[var(--ink)]/12 bg-[var(--paper)] p-0.5 shadow-[0_6px_18px_-8px_rgb(var(--shadow-rgb)/0.35)]"
+            role="group"
+            aria-label="view"
+          >
+            {(["map", "list"] as const).map((v) => (
+              <button
+                key={v}
+                onClick={() => setView(v)}
+                aria-pressed={view === v}
+                className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                  view === v ? "bg-[var(--ink)] text-[var(--bg)]" : "text-[var(--ink)]/60 hover:text-[var(--ink)]"
+                }`}
+              >
+                <Icon name={v === "map" ? "Map" : "List"} size={14} />
+                {v}
+              </button>
+            ))}
+          </div>
         </section>
       </div>
       
@@ -935,6 +958,69 @@ function ResourceSection({
           })}
         </ul>
       </div>
+    </div>
+  );
+}
+
+function PlaceList({
+  places,
+  isNew,
+  onSelect,
+}: {
+  places: Place[];
+  isNew: (p: Place) => boolean;
+  onSelect: (p: Place) => void;
+}) {
+  const groups = CATEGORIES.map((c) => ({
+    cat: c,
+    items: places.filter((p) => p.category === c.id).sort((a, b) => a.name.localeCompare(b.name)),
+  })).filter((g) => g.items.length);
+  return (
+    <div className="absolute inset-0 z-[1000] overflow-y-auto bg-[var(--paper)] px-4 sm:px-6 pt-14 pb-6">
+      {groups.length === 0 && (
+        <p className="py-16 text-center text-sm text-[var(--ink)]/55">nothing matches — try another filter.</p>
+      )}
+      {groups.map(({ cat, items }) => (
+        <section key={cat.id} className="mb-6">
+          <div className="flex items-baseline gap-2 mb-2">
+            <h3 className="font-display italic text-xl font-semibold" style={{ color: cat.color }}>
+              {cat.emoji} {cat.longLabel}
+            </h3>
+            <span className="text-xs text-[var(--ink)]/45 tabular-nums">{items.length}</span>
+          </div>
+          <ul className="divide-y divide-[var(--ink)]/10 border-y border-[var(--ink)]/10">
+            {items.map((p) => (
+              <li key={p.id}>
+                <button
+                  onClick={() => onSelect(p)}
+                  className="w-full flex items-center gap-3 py-2.5 px-1 text-left rounded-lg hover:bg-[var(--ink)]/[0.04] transition"
+                >
+                  <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: cat.color }} />
+                  <span className="flex-1 min-w-0">
+                    <span className="flex items-center gap-2">
+                      <span className="text-sm font-medium truncate">{p.name}</span>
+                      {isNew(p) && (
+                        <span
+                          className="text-[9px] uppercase font-semibold px-1.5 py-0.5 rounded-full text-white shrink-0"
+                          style={{ background: cat.color }}
+                        >
+                          new
+                        </span>
+                      )}
+                    </span>
+                    {(p.address || p.note) && (
+                      <span className="block text-xs text-[var(--ink)]/55 truncate">
+                        {[p.address, p.note].filter(Boolean).join(" · ")}
+                      </span>
+                    )}
+                  </span>
+                  <Icon name="ArrowUpRight" size={14} className="text-[var(--ink)]/35 shrink-0" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }
