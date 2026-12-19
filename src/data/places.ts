@@ -337,7 +337,6 @@ export const PLACES: Place[] = [
   { id: "sue-fisher-king", name: "Sue Fisher King", category: "shops", lat: 37.7873, lng: -122.4338, address: "1913 Fillmore St", note: "handmade home goods, linens + tableware since 1978", addedAt: "2026-12-18" },
   { id: "heath-ceramics", name: "Heath Ceramics", category: "shops", lat: 37.7618, lng: -122.4113, address: "2900 18th St", note: "tile factory + showroom, bud vases, Tartine Manufactory inside", addedAt: "2026-12-18" },
   { id: "the-perish-trust", name: "The Perish Trust", category: "shops", lat: 37.7764, lng: -122.4379, address: "728 Divisadero St", note: "antiques, apothecary + oddities next to The Mill", addedAt: "2026-12-18" },
-  { id: "march-sf", name: "MARCH", category: "shops", lat: 37.7885, lng: -122.4435, address: "3075 Sacramento St", note: "kitchen + tabletop heaven", addedAt: "2026-12-18" },
 { id: "narrative-oakland", name: "Narrative", category: "shops", lat: 37.7974, lng: -122.2792, address: "590 2nd St, Oakland", note: "huge vintage design collective in Jack London Square, worth the trip across the bridge", addedAt: "2026-12-18" },
 { id: "painted-leopard", name: "Painted Leopard Coffee", category: "cappuccinos", lat: 37.7883, lng: -122.4060, address: "253 Post St", note: "inside The RealReal, Union Square", addedAt: "2026-12-19" },
 { id: "painted-leopard-solo", name: "Painted Leopard Coffee", category: "solo", lat: 37.7883, lng: -122.4060, address: "253 Post St", note: "inside The RealReal, Union Square", addedAt: "2026-12-19" },
