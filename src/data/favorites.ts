@@ -269,6 +269,8 @@ export const FAVORITES: FavoriteCategory[] = [
   {
     id: "quirky-home",
     title: "quirky home things",
+    disclosure:
+      "I may earn a commission if you buy through the link marked Amazon affiliate link.",
     tint: "#FFF0C7",
     accent: "#8A6100",
     items: [
@@ -311,6 +313,14 @@ export const FAVORITES: FavoriteCategory[] = [
         name: "Hand-painted silk bojagi wall hanging",
         brand: "Etsy",
         href: "https://www.etsy.com/listing/1666013777/hand-painted-silk-bojagi-wall-hanging?ref=user_profile",
+      },
+      {
+        name: "Peel and stick backsplash tile",
+        brand: "Weimeisc",
+        detail: "red mixed",
+        href: "https://link.amazon/B07WDXDZu",
+        kind: "amazon",
+        staple: true,
       },
       {
         name: "Backgammon sets",
