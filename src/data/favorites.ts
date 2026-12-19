@@ -426,14 +426,6 @@ export const FAVORITES: FavoriteCategory[] = [
         fit: "cover",
       },
       {
-        name: "Handmade gemstone spoon set",
-        brand: "Etsy",
-        href: "https://www.etsy.com/listing/4521996992/set-of-handmade-gemstone-spoon-custom?ref=share_ios_native_control",
-        status: "sold out when checked",
-        image: "https://i.etsystatic.com/64966745/r/il/ff489c/8247912127/il_680x540.8247912127_qr3e.jpg",
-        fit: "cover",
-      },
-      {
         name: "Variety Show (1908)",
         brand: "Ernst Ludwig Kirchner",
         detail: "print, Abigail Bell",
