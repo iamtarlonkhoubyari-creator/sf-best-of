@@ -329,6 +329,12 @@ export const FAVORITES: FavoriteCategory[] = [
         note: "I collect them + have gifted them",
       },
       {
+        name: "Saville backgammon set",
+        brand: "Jonathan Adler",
+        detail: "orange",
+        href: "https://jonathanadler.com/products/saville-backgammon-set-orange-35931",
+      },
+      {
         name: "Eyes backgammon",
         brand: "The Go-To",
         href: "https://thegoto.com/products/eyes-backgammon?variant=43287218421913",
