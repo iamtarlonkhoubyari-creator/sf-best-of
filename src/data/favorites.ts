@@ -429,11 +429,11 @@ export const FAVORITES: FavoriteCategory[] = [
         name: "HD Skin Face Essentials cream palette",
         brand: "Make Up For Ever",
         detail: "palette 1: light to medium",
-        href: "https://go.shopmy.us/p-123058413",
+        href: "https://go.shopmy.us/p-123061198",
         kind: "affiliate",
         note: "a perfect go to palette for everyday",
         staple: true,
-        image: "https://media.kohlsimg.com/is/image/kohls/6881418_Tan_To_Deep?wid=1000&hei=1000&op_sharpen=1",
+        image: "https://www.sephora.com/productimages/sku/s2765345-main-zoom.jpg",
         fit: "contain",
       },
       {
