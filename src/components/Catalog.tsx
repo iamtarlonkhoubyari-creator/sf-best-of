@@ -15,6 +15,7 @@ type Entry = { item: Favorite; cat: FavoriteCategory };
 const KIND_LABEL: Record<LinkKind, string> = {
   amazon: "Amazon affiliate link",
   referral: "referral link",
+  affiliate: "affiliate link",
 };
 
 const rel = (kind?: LinkKind) =>
@@ -297,7 +298,7 @@ export default function Catalog() {
                       <p className="cat-name text-[13px] font-medium leading-snug line-clamp-2">{e.item.name}</p>
                       <p className="text-[11px] text-[var(--ink)]/50 mt-0.5 truncate">
                         {e.item.brand ?? e.cat.title}
-                        {e.item.kind && <span className="text-[var(--ink)]/40"> · {e.item.kind === "amazon" ? "affiliate" : "referral"}</span>}
+                        {e.item.kind && <span className="text-[var(--ink)]/40"> · {e.item.kind === "referral" ? "referral" : "affiliate"}</span>}
                       </p>
                     </div>
                   </li>
